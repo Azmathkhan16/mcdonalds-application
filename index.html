@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azmath Khan - Ready to Accelerate the Arches</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFC72C 0%, #DA291C 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            top: 70%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .bg-element:nth-child(3) {
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .profile-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #DA291C 0%, #FFC72C 100%);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            background: #FFC72C;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #DA291C;
+            border: 4px solid white;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            color: #FFF3CD;
+            font-size: 18px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .golden-arches {
+            font-size: 24px;
+            color: #FFC72C;
+            margin: 0 5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #FFC72C;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: rgba(255, 199, 44, 0.1);
+        }
+
+        .tab.active {
+            color: #DA291C;
+            font-weight: bold;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #DA291C;
+            animation: expandWidth 0.3s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; left: 50%; }
+            to { width: 100%; left: 0; }
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FFF3CD 0%, #FFEBCD 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(218, 41, 28, 0.2);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #DA291C;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .skill-bar {
+            margin: 15px 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .skill-progress {
+            background: #f0f0f0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFC72C, #DA291C);
+            border-radius: 10px;
+            animation: fillBar 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #FFC72C;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #DA291C;
+            margin-bottom: 10px;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #FFC72C;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px 5px 5px 0;
+            transition: all 0.3s;
+        }
+
+        .tech-tag:hover {
+            background: #DA291C;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #DA291C, #FFC72C);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #DA291C;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #DA291C;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: #DA291C;
+        }
+
+        .automation-demo {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .demo-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #DA291C;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .workflow-step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #FFC72C;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .tagline {
+                font-size: 16px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorative elements -->
+    <div class="bg-element">🍟</div>
+    <div class="bg-element">🍔</div>
+    <div class="bg-element">M</div>
+
+    <div class="profile-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="profile-pic">AK</div>
+            <h1>Azmath Khan</h1>
+            <p class="tagline">
+                Ready to Accelerate <span class="golden-arches">⫶</span> the Arches with Code
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab active" onclick="showTab('impact')">Impact & Stats</button>
+            <button class="tab" onclick="showTab('automation')">Automation Skills</button>
+            <button class="tab" onclick="showTab('projects')">Projects</button>
+            <button class="tab" onclick="showTab('connect')">Let's Connect</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Impact Tab -->
+            <div id="impact" class="tab-content active">
+                <h2 style="color: #DA291C; margin-bottom: 20px;">My McDonald's-Ready Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Users Served with Personalized Experiences</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">System Uptime Maintained</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">40%</span>
+                        <span class="stat-label">Deployment Time Reduced</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">Manual Process Automation</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px; color: #DA291C;">Core Competencies for McDonald's</h3>
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>JSON/XML Data Structures</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-fill" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>JavaScript / HTML / CSS</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-fill" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>Marketing Automation & Personalization</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>JIRA / Confluence Documentation</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-fill" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>RESTful APIs & Integration</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-fill" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation Tab -->
+            <div id="automation" class="tab-content">
+                <h2 style="color: #DA291C; margin-bottom: 20px;">Marketing Automation Expertise</h2>
+                
+                <div class="automation-demo">
+                    <div class="demo-title">🚀 How I Build Automated Customer Journeys</div>
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Data Collection:</strong> Capture customer behavior through JSON/XML APIs
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Segmentation:</strong> Create dynamic customer segments based on preferences
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Decision Logic:</strong> Implement decision-splits for targeted campaigns
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>Personalization:</strong> Deliver customized content via push, email, in-app
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <strong>Analytics:</strong> Track performance and optimize in real-time
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px; color: #DA291C;">Technologies I Master</h3>
+                <div style="margin: 20px 0;">
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">React.js</span>
+                    <span class="tech-tag">JSON/XML</span>
+                    <span class="tech-tag">Kafka</span>
+                    <span class="tech-tag">RESTful APIs</span>
+                    <span class="tech-tag">HTML5/CSS3</span>
+                    <span class="tech-tag">JIRA</span>
+                    <span class="tech-tag">Confluence</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projects" class="tab-content">
+                <h2 style="color: #DA291C; margin-bottom: 20px;">Projects Aligned with McDonald's Needs</h2>
+                
+                <div class="project-card">
+                    <div class="project-title">🎯 Customer Experience Personalization Platform</div>
+                    <p style="margin: 10px 0;">Built an automated segmentation system processing user behavior to deliver personalized experiences across email, push notifications, and in-app messaging. Implemented decision-split logic for targeted campaigns.</p>
+                    <div>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">JSON APIs</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">Confluence</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">⚡ Real-Time Event Processing System</div>
+                    <p style="margin: 10px 0;">Developed Kafka-based automation triggers handling 10,000+ concurrent events for personalized customer communications. Reduced manual processing by 85%.</p>
+                    <div>
+                        <span class="tech-tag">Kafka</span>
+                        <span class="tech-tag">JSON Schema</span>
+                        <span class="tech-tag">RESTful APIs</span>
+                        <span class="tech-tag">Real-time Processing</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">📊 Data-Driven Marketing Automation</div>
+                    <p style="margin: 10px 0;">Created automated workflows for customer journey optimization with A/B testing framework. Built responsive templates with dynamic content insertion.</p>
+                    <div>
+                        <span class="tech-tag">Marketing Automation</span>
+                        <span class="tech-tag">A/B Testing</span>
+                        <span class="tech-tag">Dynamic Content</span>
+                        <span class="tech-tag">JIRA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connect Tab -->
+            <div id="connect" class="tab-content">
+                <h2 style="color: #DA291C; margin-bottom: 20px;">Let's Build the Future Together</h2>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <p style="font-size: 18px; line-height: 1.8; color: #666;">
+                        I'm excited to bring my expertise in <strong>marketing automation</strong>, 
+                        <strong>data structures</strong>, and <strong>customer personalization</strong> 
+                        to McDonald's Global Technology team.
+                    </p>
+                    <p style="font-size: 18px; line-height: 1.8; color: #666; margin-top: 20px;">
+                        Already in <strong>Dallas</strong> and ready to help serve 
+                        <strong>65 million customers</strong> daily with innovative technology!
+                    </p>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        azmathkhanig@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        972-586-3794
+                    </div>
+                    <div class="contact-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        Dallas, TX
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 30px 0;">
+                    <h3 style="color: #DA291C; margin-bottom: 15px;">Why McDonald's + Me = Success</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0;">✅ <strong>Local Talent:</strong> Already in Dallas, ready to start immediately</li>
+                        <li style="padding: 8px 0;">✅ <strong>Perfect Fit:</strong> My automation skills align with your marketing needs</li>
+                        <li style="padding: 8px 0;">✅ <strong>Proven Scale:</strong> Experience with 10,000+ user systems</li>
+                        <li style="padding: 8px 0;">✅ <strong>Academic Excellence:</strong> Master's in CS with 3.976 GPA</li>
+                        <li style="padding: 8px 0;">✅ <strong>Cultural Match:</strong> Passionate about creating "feel-good moments"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>Ready to Accelerate the Arches Together!</h2>
+            <div class="cta-buttons">
+                <a href="https://www.linkedin.com/in/azmath-khan-/" class="btn btn-primary" target="_blank">LinkedIn Profile</a>
+                <a href="https://azmathkhan16.github.io/" class="btn btn-secondary" target="_blank">View Portfolio</a>
+                <a href="mailto:azmathkhanig@gmail.com" class="btn btn-secondary">Email Me</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab');
+            tabButtons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Animate stats on first load
+        window.addEventListener('load', () => {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach((stat, index) => {
+                setTimeout(() => {
+                    stat.style.animation = 'pulse 0.5s';
+                }, index * 200);
+            });
+        });
+
+        // Add interactive hover effect to skill bars
+        const skillBars = document.querySelectorAll('.skill-fill');
+        skillBars.forEach(bar => {
+            bar.addEventListener('mouseenter', function() {
+                const width = this.style.width;
+                this.style.width = '0';
+                setTimeout(() => {
+                    this.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
